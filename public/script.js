@@ -1125,7 +1125,7 @@ if (scrollProgress) {
 const heroContent = document.querySelector('.hero-content');
 const heroBgGlow = document.querySelector('.hero-bg-glow');
 let isParallaxTicking = false;
-if (heroContent && window.matchMedia('(hover: hover)').matches) {
+if (heroContent) {
     window.addEventListener('scroll', () => {
         if (!isParallaxTicking) {
             window.requestAnimationFrame(() => {

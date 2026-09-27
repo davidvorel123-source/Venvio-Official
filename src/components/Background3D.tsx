@@ -13,6 +13,13 @@ function Stars(props: any) {
     if (ref.current) {
       ref.current.rotation.x -= delta / 10;
       ref.current.rotation.y -= delta / 15;
+      
+      // Cool scroll effect
+      const scrollY = window.scrollY;
+      const targetZ = scrollY * 0.001; // Rotate as you scroll
+      const targetY = scrollY * 0.0002; // Move slightly up
+      ref.current.rotation.z += (targetZ - ref.current.rotation.z) * 0.05;
+      ref.current.position.y += (targetY - ref.current.position.y) * 0.05;
     }
   });
 
