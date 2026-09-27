@@ -1232,7 +1232,6 @@ window.revealSecret = () => {
 };
 
 
-document.addEventListener('DOMContentLoaded', () => {
 // Calculator Logic
 const calcPages = document.getElementById('calc-pages');
 const calcPagesVal = document.getElementById('calc-pages-val');
@@ -1355,7 +1354,6 @@ if(document.getElementById('calc-pages')) {
 document.querySelectorAll('.calc-checkboxes input').forEach(cb => cb.addEventListener('change', updateCalculatorWithEta));
 
 setTimeout(updateCalculatorWithEta, 100);
-});
 
 // ==========================================
 // Auth & Points System
@@ -2175,29 +2173,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // 13. (Removed Ghost Cursor Trail)
 
     // 6. tsParticles Initialization
-    if (typeof tsParticles !== 'undefined') {
-        tsParticles.load("particles", {
-            fpsLimit: 60,
-            interactivity: { detectsOn: "window",
-                events: {
-                    onHover: { enable: true, mode: "grab" },
-                    resize: true
-                },
-                modes: {
-                    grab: { distance: 140, links: { opacity: 0.8 } }
-                }
-            },
-            particles: {
-                color: { value: "#00D2FF" },
-                links: { color: "#7B61FF", distance: 150, enable: true, opacity: 0.3, width: 1 },
-                move: { enable: true, speed: 1 },
-                number: { density: { enable: true, area: 800 }, value: window.innerWidth < 768 ? 20 : 60 },
-                opacity: { value: 0.5 },
-                size: { value: { min: 1, max: 3 } }
-            },
-            detectRetina: true
-        });
-    }
+    
 });
 
 
@@ -2236,5 +2212,15 @@ document.body.addEventListener('click', (e) => {
         if (legalModal) {
             legalModal.classList.remove('active');
         }
+    }
+});
+document.body.addEventListener('input', (e) => {
+    if (e.target.id === 'calc-pages') {
+        updateCalculatorWithEta();
+    }
+});
+document.body.addEventListener('change', (e) => {
+    if (e.target.closest('.calc-checkboxes input')) {
+        updateCalculatorWithEta();
     }
 });

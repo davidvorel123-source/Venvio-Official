@@ -7,7 +7,7 @@ import { useState, useRef, Suspense } from 'react';
 
 function Stars(props: any) {
   const ref = useRef<any>();
-  const [sphere] = useState(() => random.inSphere(new Float32Array(5000), { radius: 1.5 }));
+  const [sphere] = useState(() => random.inSphere(new Float32Array(1500), { radius: 1.5 }));
   
   useFrame((state, delta) => {
     if (ref.current) {

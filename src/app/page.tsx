@@ -27,7 +27,7 @@ export default function Home() {
                 const el = entry.target;
                 if (el.getAttribute('data-animated')) return;
                 el.setAttribute('data-animated', 'true');
-                const target = parseInt(el.getAttribute('data-count'));
+                const target = parseInt(el.getAttribute("data-count") || "0");
                 let current = 0;
                 const increment = target / 60;
                 const timer = setInterval(() => {
@@ -36,7 +36,7 @@ export default function Home() {
                         current = target;
                         clearInterval(timer);
                     }
-                    el.innerText = Math.floor(current);
+                    (el as HTMLElement).innerText = Math.floor(current).toString();
                 }, 25);
             }
         });
@@ -53,7 +53,7 @@ export default function Home() {
     <div className="scroll-progress" id="scroll-progress"></div>
 
     {/*  */}
-    <div className="particles" id="particles"></div>
+    
 
     {/*  */}
     <nav className="navbar" id="navbar">
@@ -433,17 +433,17 @@ export default function Home() {
                 </div>
                 <div className="calc-checkboxes">
                     <label className="calc-checkbox-label">
-                        <input type="checkbox" id="calc-cms" defaultValue="15000" />
+                        <input type="checkbox" id="calc-cms" value="15000" />
                         <span className="custom-checkbox"></span>
                         <span data-i18n="calc.opt_cms">Vlastní Administrace (CMS)</span>
                     </label>
                     <label className="calc-checkbox-label">
-                        <input type="checkbox" id="calc-chat" defaultValue="8000" />
+                        <input type="checkbox" id="calc-chat" value="8000" />
                         <span className="custom-checkbox"></span>
                         <span data-i18n="calc.opt_chat">AI Chatbot Asistent</span>
                     </label>
                     <label className="calc-checkbox-label">
-                        <input type="checkbox" id="calc-eshop" defaultValue="25000" />
+                        <input type="checkbox" id="calc-eshop" value="25000" />
                         <span className="custom-checkbox"></span>
                         <span data-i18n="calc.opt_eshop">E-shop Modul (Platby)</span>
                     </label>

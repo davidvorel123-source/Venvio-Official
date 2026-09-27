@@ -1,23 +1,15 @@
 ﻿import type { Metadata } from "next";
-import { Outfit, Inter } from "next/font/google";
+
 import "./globals.css";
 
 
 import Background3D from "@/components/Background3D";
 
-const outfit = Outfit({
-  subsets: ["latin"],
-  variable: "--font-heading",
-  weight: ["300", "400", "600", "800", "900"],
-});
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-body",
-  weight: ["400", "500", "700"],
-});
 
-export const metadata: Metadata = {
+
+
+export const viewport = { width: "device-width", initialScale: 1, maximumScale: 1 }; export const metadata: Metadata = {
   title: "Venvio | Moderní Weby",
   description: "Express webová řešení. Profesionální weby s pevnou cenou, dodané bleskově.",
 };
@@ -28,8 +20,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="cs" className={`${outfit.variable} ${inter.variable}`}>
-      <head><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /><link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" /><link rel="stylesheet" href="/style.css?v=2" /></head><body style={{ backgroundColor: "var(--color-bg-dark)", color: "var(--color-text)" }}>
+    <html lang="cs" >
+      <head><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=Outfit:wght@300;400;600;800;900&amp;display=swap" rel="stylesheet" /><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /><link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" /><link rel="stylesheet" href="/style.css?v=2" /></head><body style={{ backgroundColor: "var(--color-bg-dark)", color: "var(--color-text)" }}>
       <Background3D />
       
       {children}
