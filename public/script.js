@@ -89,12 +89,12 @@ const translations = {
         "nav.contact": "Kontakt",
         "nav.cta": "Poptat projekt",
         "hero.badge": "⚡ Express webové řešení",
-        "hero.title": "Profesionální web pro vaši firmu. <br> <span class=\"liquid-text\">Hotový už do 24 hodin.</span>",
+        "hero.title": "Profesionální web pro vaši firmu. <br> <span class=\"liquid-text\">Hotový už Do 7 dnů.</span>",
         "hero.desc": "Moderní webové stránky s pevnou cenou, rychlým dodáním a kompletním spuštěním.",
         "hero.btn_pkg": "Chci nový web",
         "hero.btn_portfolio": "Prohlédnout reference",
         "hero.trust1": "Od 9 900 Kč",
-        "hero.trust2": "Dodání od 24 hodin",
+        "hero.trust2": "Dodání od 7 dnů",
         "hero.trust3": "Kompletně na klíč",
         "rozcestnik.title": "Vyberte si řešení",
         "rozcestnik.desc": "Hned na začátku vás nasměrujeme přesně tam, kam potřebujete.",
@@ -113,7 +113,7 @@ const translations = {
         "feature.badge": "💡 Proč Venvio",
         "feature.main_title": "Proč si vybrat nás?",
         "feature.speed_title": "Rychlé dodání",
-        "feature.speed_desc": "Web může být spuštěný již do 24 hodin od předání podkladů.",
+        "feature.speed_desc": "Web může být spuštěný již do 7 dnů od předání podkladů.",
         "feature.price_title": "Pevná cena",
         "feature.price_desc": "Předem víte, kolik bude projekt stát. Žádné skryté poplatky.",
         "feature.complete_title": "Kompletní realizace",
@@ -188,12 +188,12 @@ const translations = {
         "nav.contact": "Contact",
         "nav.cta": "Request Project",
         "hero.badge": "⚡ Express Web Solutions",
-        "hero.title": "Professional website for your business. <br> <span class=\"liquid-text\">Ready in 24 hours.</span>",
+        "hero.title": "Professional website for your business. <br> <span class=\"liquid-text\">Ready in 7 days.</span>",
         "hero.desc": "Modern websites with a fixed price, fast delivery, and complete launch.",
         "hero.btn_pkg": "I want a new website",
         "hero.btn_portfolio": "View Portfolio",
         "hero.trust1": "From 9,900 CZK",
-        "hero.trust2": "Delivery from 24h",
+        "hero.trust2": "Delivery from 7 days",
         "hero.trust3": "Turnkey solutions",
         "rozcestnik.title": "Choose your solution",
         "rozcestnik.desc": "Right from the start, we point you exactly where you need to be.",
@@ -212,7 +212,7 @@ const translations = {
         "feature.badge": "💡 Why Venvio",
         "feature.main_title": "Why choose us?",
         "feature.speed_title": "Fast delivery",
-        "feature.speed_desc": "Your website can be live within 24 hours of providing materials.",
+        "feature.speed_desc": "Your website can be live within 7 days of providing materials.",
         "feature.price_title": "Fixed price",
         "feature.price_desc": "You know upfront how much the project will cost. No hidden fees.",
         "feature.complete_title": "Complete realization",
@@ -1269,22 +1269,19 @@ const calcAddToCartBtn = document.getElementById('calc-add-to-cart');
 
 const calculateEta = (days) => {
     if (currentLang === 'en') {
-        if (days === 1) return 'under 24 hours';
-        if (days === 2) return 'under 48 hours';
-        if (days <= 6) return `${days} days`;
-        if (days <= 10) return '1-2 weeks';
-        if (days <= 14) return '2 weeks';
-        return `${Math.ceil(days / 7)} weeks`;
+        if (days <= 7) return 'under 7 days';
+        if (days <= 14) return '1-2 weeks';
+        if (days <= 21) return '2-3 weeks';
+        if (days <= 28) return '3-4 weeks';
+        return Math.ceil(days / 7) + ' weeks';
     } else {
-        if (days === 1) return 'do 24 hodin!';
-        if (days === 2) return 'do 48 hodin!';
-        if (days > 2 && days <= 4) return `${days} dny`;
-        if (days > 4 && days <= 6) return `${days} dní`;
-        if (days > 6 && days <= 10) return '1-2 týdny';
-        if (days > 10 && days <= 14) return '2 týdny';
+        if (days <= 7) return 'do 7 dnů';
+        if (days <= 14) return '1-2 týdny';
+        if (days <= 21) return '2-3 týdny';
+        if (days <= 28) return '3-4 týdny';
         let weeks = Math.ceil(days / 7);
-        if (weeks >= 2 && weeks <= 4) return `${weeks} týdny`;
-        return `${weeks} týdnů`;
+        if (weeks >= 2 && weeks <= 4) return weeks + ' týdny';
+        return weeks + ' týdnů';
     }
 };
 
@@ -1318,7 +1315,7 @@ const updateCalculatorWithEta = () => {
     let basePrice = 0;
     let days = 0;
     
-    if (pages === 1) { basePrice = 9900; days = 1; } else if (pages <= 5) { basePrice = 19900; days = 2; } else { basePrice = 29900 + ((pages - 5) * 2000); days = 5 + (pages - 5); }
+    if (pages === 1) { basePrice = 9900; days = 7; } else if (pages <= 5) { basePrice = 19900; days = 14; } else { basePrice = 29900 + ((pages - 5) * 2000); days = 14 + ((pages - 5) * 2); }
     
     let total = basePrice;
     
@@ -2007,7 +2004,7 @@ translations.cs['compare.desc'] = 'Podívejte se, jaký je rozdíl mezi námi a 
 translations.cs['compare.th_feature'] = 'Vlastnost';
 translations.cs['compare.th_others'] = 'Běžná agentura';
 translations.cs['compare.speed'] = 'Rychlost dodání';
-translations.cs['compare.speed_us'] = '<strong>Do 24 hodin</strong>';
+translations.cs['compare.speed_us'] = '<strong>Do 7 dnů</strong>';
 translations.cs['compare.speed_them'] = '4 - 8 týdnů';
 translations.cs['compare.price'] = 'Cena a rozpočet';
 translations.cs['compare.price_us'] = '<strong>Pevná, transparentní</strong>';
@@ -2024,7 +2021,7 @@ translations.en['compare.desc'] = 'See the difference between us and a regular a
 translations.en['compare.th_feature'] = 'Feature';
 translations.en['compare.th_others'] = 'Regular Agency';
 translations.en['compare.speed'] = 'Delivery Speed';
-translations.en['compare.speed_us'] = '<strong>Under 24 hours</strong>';
+translations.en['compare.speed_us'] = '<strong>under 7 days</strong>';
 translations.en['compare.speed_them'] = '4 - 8 weeks';
 translations.en['compare.price'] = 'Price & Budget';
 translations.en['compare.price_us'] = '<strong>Fixed, transparent</strong>';
@@ -2224,3 +2221,5 @@ document.body.addEventListener('change', (e) => {
         updateCalculatorWithEta();
     }
 });
+translations.cs['stats.days'] = ' dnů';
+translations.en['stats.days'] = ' days';

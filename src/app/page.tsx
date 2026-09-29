@@ -126,7 +126,7 @@ export default function Home() {
         <div className="hero-bg-glow hero-bg-glow-2"></div>
         <div className="container hero-content">
             <span className="hero-badge fade-in-up" style={{"display":"inline-flex","alignItems":"center"}}><span className="hero-badge-pulse"></span><span id="typewriter-text" data-i18n="hero.badge">⚡ Express webové řešení</span><span className="cursor-blink">_</span></span>
-            <h1 className="fade-in-up" data-aos="fade-up" data-i18n="hero.title">Profesionální web pro vaši firmu. <br /> <span className="liquid-text">Hotový už do 24 hodin.</span></h1>
+            <h1 className="fade-in-up" data-aos="fade-up" data-i18n="hero.title">Profesionální web pro vaši firmu. <br /> <span className="liquid-text">Hotový už Do 7 dnů.</span></h1>
             <p className="fade-in-up delay-2" data-i18n="hero.desc">Moderní webové stránky s pevnou cenou, rychlým dodáním a kompletním spuštěním.</p>
             <div className="hero-actions fade-in-up delay-3">
                 <a href="#rozcestnik" className="btn btn-primary btn-glow"><i className="fa-solid fa-rocket"></i> <span data-i18n="hero.btn_pkg">Chci nový web</span></a>
@@ -134,7 +134,7 @@ export default function Home() {
             </div>
             <div className="hero-trust fade-in-up delay-4">
                 <div className="trust-item"><i className="fa-solid fa-tag"></i> <span data-i18n="hero.trust1">Od 9 900 Kč</span></div>
-                <div className="trust-item"><i className="fa-solid fa-bolt"></i> <span data-i18n="hero.trust2">Dodání od 24 hodin</span></div>
+                <div className="trust-item"><i className="fa-solid fa-bolt"></i> <span data-i18n="hero.trust2">Dodání od 7 dnů</span></div>
                 <div className="trust-item"><i className="fa-solid fa-check-double"></i> <span data-i18n="hero.trust3">Kompletně na klíč</span></div>
             </div>
         </div>
@@ -173,8 +173,7 @@ export default function Home() {
                     <div className="stat-label" data-i18n="stats.projects">Dokončených projektů</div>
                 </div>
                 <div className="stat-item glass-panel fade-in-up delay-1">
-                    <div className="stat-number" data-count="24">0</div>
-                    <div className="stat-plus">h</div>
+                    <div className="stat-number" data-count="7">0</div><div className="stat-plus" data-i18n="stats.days"> dnů</div>
                     <div className="stat-label" data-i18n="stats.delivery">Průměrná doba dodání</div>
                 </div>
                 <div className="stat-item glass-panel fade-in-up delay-2">
@@ -238,7 +237,7 @@ export default function Home() {
                 <div className="feature-card glass-panel fade-in-up delay-1" data-aos="fade-up">
                     <div className="feature-icon-box"><i className="fa-solid fa-bolt"></i></div>
                     <h3 data-i18n="feature.speed_title">Rychlé dodání</h3>
-                    <p data-i18n="feature.speed_desc">Web může být spuštěný již do 24 hodin od předání podkladů.</p>
+                    <p data-i18n="feature.speed_desc">Web může být spuštěný již do 7 dnů od předání podkladů.</p>
                 </div>
                 <div className="feature-card glass-panel fade-in-up delay-2" data-aos="fade-up">
                     <div className="feature-icon-box"><i className="fa-solid fa-tag"></i></div>
@@ -318,7 +317,7 @@ export default function Home() {
                     <tbody>
                         <tr>
                             <th scope="row" data-i18n="compare.speed">Rychlost dodání</th>
-                            <td className="highlight-col" data-i18n="compare.speed_us"><strong>Do 24 hodin</strong></td>
+                            <td className="highlight-col" data-i18n="compare.speed_us"><strong>Do 7 dnů</strong></td>
                             <td data-i18n="compare.speed_them">4 - 8 týdnů</td>
                         </tr>
                         <tr>
@@ -476,7 +475,7 @@ export default function Home() {
                 {/*  */}
                 <div className="pricing-card glass-panel fade-in-up delay-1" data-aos="fade-up">
                     <div className="pricing-header">
-                        <span className="badge" data-i18n="pricing.badge_24">DO 24 HODIN</span>
+                        <span className="badge" data-i18n="pricing.badge_24">Do 7 dnů</span>
                         <h3>Express Start</h3>
                         <div className="price" data-price-target="pkg-start">9 900 Kč</div>
                         <p className="ideal-for" data-i18n="pkg.start.ideal">Ideální pro: Restaurace, kavárny, řemeslníky a lokální služby, které potřebují okamžitou vizitku na internetu.</p>
@@ -486,7 +485,7 @@ export default function Home() {
                         <li data-i18n="pkg.start.f2">Důležité sekce: O nás, Nabídka, Ceník, Kontakt</li>
                         <li data-i18n="pkg.start.f3">Propojení na Google Mapy a sociální sítě</li>
                         <li data-i18n="pkg.start.f4">Základní technické SEO</li>
-                        <li data-i18n="pkg.start.f5">Spuštění projektu do 24 hodin od podkladů</li>
+                        <li data-i18n="pkg.start.f5">Spuštění projektu Do 7 dnů od podkladů</li>
                     </ul>
                     <a href="#kontakt" className="btn btn-primary btn-block" onClick={() => {}} style={{"display":"flex","justifyContent":"center"}} data-i18n="pkg.btn_add">Mám zájem</a>
                 </div>
@@ -495,7 +494,7 @@ export default function Home() {
                 <div className="pricing-card glass-panel popular fade-in-up delay-2" data-aos="fade-up">
                     <div className="popular-tag" data-i18n="pricing.popular">Nejprodávanější</div>
                     <div className="pricing-header">
-                        <span className="badge" data-i18n="pricing.badge_48">DO 48 HODIN</span>
+                        <span className="badge" data-i18n="pricing.badge_48">DO 14 DNŮ</span>
                         <h3>Express Standard</h3>
                         <div className="price" data-price-target="pkg-standard">19 900 Kč</div>
                         <p className="ideal-for" data-i18n="pkg.std.ideal">Ideální pro: Rostoucí firmy a živnostníky, kteří chtějí detailně prezentovat více služeb nebo své reference.</p>
@@ -505,7 +504,7 @@ export default function Home() {
                         <li data-i18n="pkg.std.f2">Pokročilý poptávkový či rezervační formulář</li>
                         <li data-i18n="pkg.std.f3">Přehledná a logická navigace</li>
                         <li data-i18n="pkg.std.f4">Nasazení analytických nástrojů (Google Analytics)</li>
-                        <li data-i18n="pkg.std.f5">Kompletní realizace a spuštění do 48 hodin</li>
+                        <li data-i18n="pkg.std.f5">Kompletní realizace a spuštění DO 14 DNŮ</li>
                     </ul>
                     <a href="#kontakt" className="btn btn-primary btn-block" onClick={() => {}} style={{"display":"flex","justifyContent":"center"}} data-i18n="pkg.btn_add">Mám zájem</a>
                 </div>
@@ -742,9 +741,9 @@ export default function Home() {
             </div>
             <div className="faq-list fade-in-up">
                 <div className="faq-item glass-panel">
-                    <button className="faq-question"><span data-i18n="faq.q1">Opravdu dostanu web do 24 hodin?</span><i className="fa-solid fa-chevron-down"></i></button>
+                    <button className="faq-question"><span data-i18n="faq.q1">Opravdu dostanu web Do 7 dnů?</span><i className="fa-solid fa-chevron-down"></i></button>
                     <div className="faq-answer">
-                        <p data-i18n="faq.a1">Ano! Jakmile obdržíme všechny potřebné podklady (texty, obrázky, logo), začneme okamžitě pracovat. V naprosté většině případů je web hotový a nasazený online do 24 hodin.</p>
+                        <p data-i18n="faq.a1">Ano! Jakmile obdržíme všechny potřebné podklady (texty, obrázky, logo), začneme okamžitě pracovat. V naprosté většině případů je web hotový a nasazený online Do 7 dnů.</p>
                     </div>
                 </div>
                 <div className="faq-item glass-panel">
