@@ -1,4 +1,4 @@
-﻿// Helper: Safe JSON parse with fallback
+// Helper: Safe JSON parse with fallback
 const safeJsonParse = (str, fallback) => {
     try { return JSON.parse(str) || fallback; } catch(e) { return fallback; }
 };
@@ -1687,96 +1687,95 @@ window.addEventListener('storage', (e) => {
     }
 });
 // Live Chat Mockup Logic
-document.addEventListener('DOMContentLoaded', () => {
-    const chatToggle = document.getElementById('chat-toggle');
-    const chatWindow = document.getElementById('chat-window');
-    const chatClose = document.getElementById('chat-close');
-    const chatSend = document.getElementById('chat-send');
+let chatHistory = [];
+
+const handleSendChatMessage = async () => {
     const chatInput = document.getElementById('chat-input');
     const chatMessages = document.getElementById('chat-messages');
-    let chatHistory = [];
+    if (!chatInput || !chatMessages) return;
 
-    if (chatToggle && chatWindow) {
-        chatToggle.addEventListener('click', () => {
-            chatWindow.style.display = chatWindow.style.display === 'none' ? 'flex' : 'none';
+    const text = chatInput.value.trim();
+    if (!text) return;
+
+    // Add user message to UI
+    const userDiv = document.createElement('div');
+    userDiv.style.cssText = 'background: var(--color-primary); color: white; padding: 10px; border-radius: 12px 12px 0 12px; max-width: 85%; font-size: 0.9rem; align-self: flex-end; margin-bottom: 5px;';
+    userDiv.textContent = text;
+    chatMessages.appendChild(userDiv);
+    chatInput.value = '';
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    // Add to history
+    chatHistory.push({ role: 'user', content: text });
+
+    // Loading indicator
+    const loadingId = 'loading-' + Date.now();
+    const loadingDiv = document.createElement('div');
+    loadingDiv.id = loadingId;
+    loadingDiv.style.cssText = 'background: rgba(255,255,255,0.05); padding: 10px; border-radius: 12px 12px 12px 0; max-width: 85%; font-size: 0.9rem; margin-bottom: 5px;';
+    loadingDiv.innerHTML = '<i class="fa-solid fa-ellipsis fa-fade"></i>';
+    chatMessages.appendChild(loadingDiv);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    try {
+        const response = await fetch('/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ messages: chatHistory, lang: currentLang })
         });
+        
+        if (document.getElementById(loadingId)) document.getElementById(loadingId).remove();
 
-        chatClose.addEventListener('click', () => {
-            chatWindow.style.display = 'none';
-        });
+        if (response.ok) {
+            const data = await response.json();
+            chatHistory.push({ role: 'assistant', content: data.reply });
+            
+            const replyDiv = document.createElement('div');
+            replyDiv.style.cssText = 'background: rgba(255,255,255,0.05); padding: 10px; border-radius: 12px 12px 12px 0; max-width: 85%; font-size: 0.9rem; margin-bottom: 5px; white-space: pre-wrap;';
+            replyDiv.textContent = data.reply;
+            chatMessages.appendChild(replyDiv);
+        } else {
+            throw new Error('API Error');
+        }
+    } catch (error) {
+        if (document.getElementById(loadingId)) document.getElementById(loadingId).remove();
+        const whatsappUrl = currentLang === 'en'
+            ? 'https://wa.me/420775104206?text=Hello,%20I%20am%20interested%20in%20a%20new%20website.'
+            : 'https://wa.me/420775104206?text=Dobrý%20den,%20mám%20zájem%20o%20nový%20web.';
+        const errMsg = currentLang === 'en'
+            ? `For a quick response, contact us directly on <a href="${whatsappUrl}" target="_blank" rel="noopener" style="color: #00D2FF; text-decoration: underline;">WhatsApp</a>.`
+            : `Pro rychlou odpověď nás kontaktujte přímo na <a href="${whatsappUrl}" target="_blank" rel="noopener" style="color: #00D2FF; text-decoration: underline;">WhatsApp</a>.`;
+        
+        const errDiv = document.createElement('div');
+        errDiv.style.cssText = 'background: rgba(0,210,255,0.07); padding: 10px; border-radius: 12px 12px 12px 0; max-width: 95%; font-size: 0.9rem; margin-bottom: 5px; border: 1px solid rgba(0,210,255,0.2);';
+        errDiv.innerHTML = errMsg;
+        chatMessages.appendChild(errDiv);
+    }
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+};
 
-        const sendMessage = async () => {
-            const text = chatInput.value.trim();
-            if (text) {
-                // Sanitize user input to prevent XSS
-                const safeText = text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-                // Add user message to UI
-                const userDiv = document.createElement('div');
-                userDiv.style.cssText = 'background: var(--color-primary); color: white; padding: 10px; border-radius: 12px 12px 0 12px; max-width: 85%; font-size: 0.9rem; align-self: flex-end; margin-bottom: 5px;';
-                userDiv.textContent = text;
-                chatMessages.appendChild(userDiv);
-                chatInput.value = '';
-                chatMessages.scrollTop = chatMessages.scrollHeight;
-
-                // Add to history
-                chatHistory.push({ role: 'user', content: text });
-
-                // Loading indicator
-                const loadingId = 'loading-' + Date.now();
-                chatMessages.innerHTML += `
-                <div id="${loadingId}" style="background: rgba(255,255,255,0.05); padding: 10px; border-radius: 12px 12px 12px 0; max-width: 85%; font-size: 0.9rem; margin-bottom: 5px;">
-                    <i class="fa-solid fa-ellipsis fa-fade"></i>
-                </div>`;
-                chatMessages.scrollTop = chatMessages.scrollHeight;
-
-                try {
-                    const response = await fetch('/api/chat', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ messages: chatHistory, lang: currentLang })
-                    });
-                    
-                    if (document.getElementById(loadingId)) document.getElementById(loadingId).remove();
-
-                    if (response.ok) {
-                        const data = await response.json();
-                        chatHistory.push({ role: 'assistant', content: data.reply });
-                        
-                        const replyDiv = document.createElement('div');
-                        replyDiv.style.cssText = 'background: rgba(255,255,255,0.05); padding: 10px; border-radius: 12px 12px 12px 0; max-width: 85%; font-size: 0.9rem; margin-bottom: 5px; white-space: pre-wrap;';
-                        replyDiv.textContent = data.reply;
-                        chatMessages.appendChild(replyDiv);
-                    } else {
-                        throw new Error('API Error');
-                    }
-                } catch (error) {
-                    if (document.getElementById(loadingId)) document.getElementById(loadingId).remove();
-                    const whatsappUrl = currentLang === 'en'
-                        ? 'https://wa.me/420775104206?text=Hello,%20I%20am%20interested%20in%20a%20new%20website.'
-                        : 'https://wa.me/420775104206?text=Dobrý%20den,%20mám%20zájem%20o%20nový%20web.';
-                    const errMsg = currentLang === 'en'
-                        ? `For a quick response, contact us directly on <a href="${whatsappUrl}" target="_blank" rel="noopener" style="color: #00D2FF; text-decoration: underline;">WhatsApp</a> or write to <a href="mailto:info@venvio.dev" style="color: #00D2FF;">info@venvio.dev</a>.`
-                        : `Pro rychlou odpověď nás kontaktujte přímo na <a href="${whatsappUrl}" target="_blank" rel="noopener" style="color: #00D2FF; text-decoration: underline;">WhatsApp</a> nebo napište na <a href="mailto:info@venvio.dev" style="color: #00D2FF;">info@venvio.dev</a>.`;
-                    chatMessages.innerHTML += `
-                    <div style="background: rgba(0,210,255,0.07); padding: 10px; border-radius: 12px 12px 12px 0; max-width: 95%; font-size: 0.9rem; margin-bottom: 5px; border: 1px solid rgba(0,210,255,0.2);">
-                        ${errMsg}
-                    </div>`;
-                }
-            }
-        };
-
-        if(chatSend) chatSend.addEventListener('click', sendMessage);
-        if(chatInput) chatInput.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') sendMessage();
-        });
+document.body.addEventListener('click', (e) => {
+    if (e.target.closest('#chat-toggle')) {
+        const cw = document.getElementById('chat-window');
+        if (cw) cw.style.display = cw.style.display === 'none' ? 'flex' : 'none';
+    }
+    if (e.target.closest('#chat-close')) {
+        const cw = document.getElementById('chat-window');
+        if (cw) cw.style.display = 'none';
+    }
+    if (e.target.closest('#chat-send')) {
+        handleSendChatMessage();
     }
 });
 
-
-// Ensure all delayed translations are applied
+document.body.addEventListener('keypress', (e) => {
+    if (e.target.id === 'chat-input' && e.key === 'Enter') {
+        handleSendChatMessage();
+    }
+});
 applyTranslations();
 
-document.addEventListener('DOMContentLoaded', () => {
+(() => {
     const inputs = document.querySelectorAll('input[type="email"], input[type="text"]');
     inputs.forEach(input => {
         input.addEventListener('input', (e) => {
@@ -1791,7 +1790,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-document.addEventListener('DOMContentLoaded', () => {
+(() => {
     const cards = document.querySelectorAll('.pricing-card');
     cards.forEach(card => {
         // Inject glow element
@@ -2074,7 +2073,7 @@ translations.en['contact.wa_btn'] = 'Send a message';
 }
 
 /* Premium UI Interactions */
-document.addEventListener("DOMContentLoaded", () => {
+(() => {
     // 1. Initialize Vanilla Tilt for Cards
     if (typeof VanillaTilt !== 'undefined' && window.matchMedia("(min-width: 768px)").matches) {
         VanillaTilt.init(document.querySelectorAll(".pricing-card, .feature-card, .portfolio-card"), {
@@ -2174,7 +2173,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-document.addEventListener('DOMContentLoaded', () => { if(typeof AOS !== 'undefined') AOS.init({ once: true, offset: 50, duration: 800 }); });
+(() => { if(typeof AOS !== 'undefined') AOS.init({ once: true, offset: 50, duration: 800 }); });
 
 
 /* removed contact form handler completely */
