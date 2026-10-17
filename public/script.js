@@ -616,35 +616,27 @@ const closeCartSidebar = () => {
     document.body.style.overflow = '';
 };
 
-// Event Listeners
-if(cartBtn) cartBtn.addEventListener('click', openCart);
-if(closeCart) closeCart.addEventListener('click', closeCartSidebar);
-if(cartOverlay) cartOverlay.addEventListener('click', closeCartSidebar);
-
-if(addToCartBtns) {
-    addToCartBtns.forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            const { id, nameCs, nameEn } = e.currentTarget.dataset;
-            addToCart(id, nameCs, nameEn);
-        });
-    });
-}
-
-
-if(closeModal) {
-    closeModal.addEventListener('click', () => {
-        checkoutModal.classList.remove('active');
-    });
-}
-
-// Close checkout modal on overlay click
-if(checkoutModal) {
-    checkoutModal.addEventListener('click', (e) => {
-        if (e.target === checkoutModal) {
-            checkoutModal.classList.remove('active');
-        }
-    });
-}
+// Event Listeners (Hydration-safe Event Delegation)
+document.body.addEventListener('click', (e) => {
+    if (e.target.closest('#cart-btn') || e.target.closest('.cart-btn')) {
+        openCart();
+    }
+    if (e.target.closest('#close-cart') || e.target.id === 'cart-overlay') {
+        closeCartSidebar();
+    }
+    const addBtn = e.target.closest('.add-to-cart');
+    if (addBtn) {
+        const { id, nameCs, nameEn } = addBtn.dataset;
+        addToCart(id, nameCs, nameEn);
+    }
+    if (e.target.closest('#close-modal')) {
+        const cm = document.getElementById('checkout-modal');
+        if (cm) cm.classList.remove('active');
+    }
+    if (e.target.id === 'checkout-modal') {
+        e.target.classList.remove('active');
+    }
+});
 
 // Close auth modal on overlay click
 const authModalEl = document.getElementById('auth-modal');
@@ -1013,18 +1005,19 @@ const statsObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.5 });
 statNumbers.forEach(el => statsObserver.observe(el));
 
-// FAQ Accordion
-const faqItems = document.querySelectorAll('.faq-item');
-faqItems.forEach(item => {
-    const question = item.querySelector('.faq-question');
+// FAQ Accordion (Hydration-safe Event Delegation)
+document.body.addEventListener('click', (e) => {
+    const question = e.target.closest('.faq-question');
     if (question) {
-        question.addEventListener('click', () => {
+        e.preventDefault();
+        const item = question.closest('.faq-item');
+        if (item) {
             const isActive = item.classList.contains('active');
-            faqItems.forEach(i => i.classList.remove('active'));
+            document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
             if (!isActive) {
                 item.classList.add('active');
             }
-        });
+        }
     }
 });
 
@@ -1071,16 +1064,18 @@ document.body.addEventListener('click', function (e) {
     }
 });
 
-// Mobile Menu Toggle
-const mobileToggle = document.getElementById('mobile-menu-toggle');
-const navLinksEl = document.getElementById('nav-links');
-if (mobileToggle && navLinksEl) {
-    mobileToggle.addEventListener('click', () => {
-        navLinksEl.classList.toggle('mobile-open');
-        const isOpen = navLinksEl.classList.contains('mobile-open');
-        mobileToggle.setAttribute('aria-expanded', isOpen);
-    });
-}
+// Mobile Menu Toggle (Hydration-safe Event Delegation)
+document.body.addEventListener('click', (e) => {
+    const mobileToggle = e.target.closest('#mobile-menu-toggle');
+    if (mobileToggle) {
+        const navLinksEl = document.getElementById('nav-links');
+        if (navLinksEl) {
+            navLinksEl.classList.toggle('mobile-open');
+            const isOpen = navLinksEl.classList.contains('mobile-open');
+            mobileToggle.setAttribute('aria-expanded', isOpen);
+        }
+    }
+});
 
 // === PREMIUM FEATURES ===
 
