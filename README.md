@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Venvio
 
-## Getting Started
-
-First, run the development server:
+Web agentury Venvio ([venvio.dev](https://venvio.dev)), postavený na Next.js.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Kde co je
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Co chcete změnit | Soubor |
+| --- | --- |
+| Texty (čeština i angličtina) | `src/lib/content.ts` |
+| Ceny balíčků, doplňky a výpočet kalkulačky | `src/lib/pricing.ts` |
+| Obchodní podmínky a ochrana údajů | `src/lib/legal.ts` |
+| Barvy, písmo a vzhled | `src/app/globals.css` |
+| Sekce hlavní stránky a jejich pořadí | `src/app/page.tsx`, `src/components/` |
+| AI chat a AI návrh | `src/app/api/` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Ceny v textech AI chatu a AI návrhu jsou zapsané přímo v `src/app/api/`, při změně ceníku je upravte také.
 
-## Learn More
+## Proměnné prostředí
 
-To learn more about Next.js, take a look at the following resources:
+- `OPENAI_API_KEY`: potřebuje ho AI chat a AI návrh. Bez něj oba návštěvníka odkážou na kontakt.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Složka `_legacy/` je archiv původní statické verze a na webu se nepoužívá.

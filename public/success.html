@@ -1,41 +1,38 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="cs">
 <head>
-    <meta charset="UTF-8">
-    <meta name="robots" content="noindex, nofollow">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Objednávka přijata | Venvio</title>
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Objednávka přijata | Venvio</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #080d16; color: #eef3f8; font: 1.0625rem/1.6 system-ui, sans-serif; }
+  main { max-width: 640px; margin: auto; padding: clamp(48px, 10vw, 112px) 24px; }
+  h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; letter-spacing: -.03em; margin-bottom: 16px; }
+  h2 { font-size: 1.25rem; margin: 40px 0 12px; }
+  p, dt { color: #9dabbd; }
+  dl { border-top: 1px solid #223046; }
+  dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding: 14px 0; border-bottom: 1px solid #223046; }
+  dd { font-weight: 600; }
+  a { color: #3cdcff; }
+  .btn { display: inline-block; margin-top: 40px; padding: 14px 26px; border-radius: 10px; background: #00d2ff; color: #04141b; font-weight: 600; text-decoration: none; }
+</style>
 </head>
-<body class="dark-theme">
-    <main class="content-wrapper" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 80vh; text-align: center; padding: 2rem;">
-        <div class="glass-panel" style="max-width: 600px; padding: 3rem 2rem;">
-            <div class="icon-circle" style="background: rgba(46, 213, 115, 0.2); color: #2ed573; width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; margin: 0 auto 1.5rem;">
-                <i class="fa-solid fa-check"></i>
-            </div>
-            <h1 class="gradient-text mb-2" data-i18n="success.title">Objednávka přijata!</h1>
-            <p class="mb-4 text-muted" data-i18n="success.desc">Děkujeme za vaši důvěru. Vaši objednávku jsme v pořádku přijali a odeslali jsme upozornění. Nyní prosím proveďte platbu zálohy níže:</p>
-
-            <div style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; text-align: left; border: 1px solid rgba(255,255,255,0.1);">
-                <h2 style="margin-bottom: 1rem; color: var(--color-primary);"><i class="fa-solid fa-building-columns"></i> <span data-i18n="success.bank_title">Způsob platby</span></h2>
-                <p><strong data-i18n="success.bank_acc">Číslo účtu (CZ):</strong> 5054746003/0800</p>
-                <p><strong data-i18n="success.bank_iban">IBAN (Zahraničí):</strong> CZ15 0800 0000 0050 5474</p>
-                <p><strong data-i18n="success.bank_msg">Zpráva pro příjemce:</strong> <span data-i18n="success.bank_msg_val">Vaše jméno nebo název firmy</span></p>
-                
-                <h2 style="margin-top: 1.5rem; margin-bottom: 1rem; color: #0070ba;"><i class="fa-brands fa-paypal"></i> <span data-i18n="success.paypal_title">Platba přes PayPal</span></h2>
-                <p data-i18n="success.paypal_desc">Můžete využít také rychlou platbu na náš PayPal účet:</p>
-                <p><strong>E-mail:</strong> fakturace@venvio.dev</p>
-                <a href="https://www.paypal.com/myaccount/transfer/homepage" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="margin-top: 0.5rem; display: inline-block;" data-i18n="success.paypal_btn">Přejít na PayPal</a>
-            </div>
-
-            <a href="/" class="btn btn-primary" data-i18n="success.btn">Zpět na hlavní stránku</a>
-        </div>
-    </main>
-    <script src="script.js?v=v38" defer></script>
+<body>
+<main>
+  <h1>Objednávka přijata</h1>
+  <p>Děkujeme za důvěru. Objednávku jsme v pořádku přijali. Zálohu prosím uhraďte jedním z těchto způsobů.</p>
+  <h2>Bankovní převod</h2>
+  <dl>
+    <div><dt>Číslo účtu</dt><dd>5054746003/0800</dd></div>
+    <div><dt>IBAN</dt><dd>CZ15 0800 0000 0050 5474 6003</dd></div>
+    <div><dt>Zpráva pro příjemce</dt><dd>Vaše jméno nebo název firmy</dd></div>
+  </dl>
+  <h2>PayPal</h2>
+  <p>Platbu můžete poslat na <strong>fakturace@venvio.dev</strong>. <a href="https://www.paypal.com/myaccount/transfer/homepage" target="_blank" rel="noopener noreferrer">Přejít na PayPal</a></p>
+  <a href="/" class="btn">Zpět na hlavní stránku</a>
+</main>
 </body>
 </html>
