@@ -134,14 +134,6 @@ export function Work() {
             </a>
           ))}
         </div>
-        <dl className="stats">
-          {t.stats.map((s) => (
-            <div key={s.label}>
-              <dt>{s.label}</dt>
-              <dd>{s.value}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   );
@@ -237,20 +229,6 @@ export function Reviews() {
             , {t.main.role}
           </figcaption>
         </figure>
-        <div className="review-others">
-          {t.others.map((r) => (
-            <figure key={r.name}>
-              <blockquote>
-                {open}
-                {r.text}
-                {close}
-              </blockquote>
-              <figcaption>
-                <strong>{r.name}</strong>, {r.role}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
       </div>
     </section>
   );

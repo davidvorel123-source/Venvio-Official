@@ -102,12 +102,6 @@ const cs = {
       { name: "Lumière Cafe", text: "Elegantní prezentace prémiové kavárny", tags: "Jedna stránka, nápojový lístek, mapa" },
       { name: "Aura Fine Dining", text: "Luxusní web restaurace", tags: "Jedna stránka, rezervační systém" },
     ],
-    stats: [
-      { value: "50+", label: "dokončených projektů" },
-      { value: "7 dnů", label: "průměrná doba dodání" },
-      { value: "100 %", label: "spokojenost klientů" },
-      { value: "3+", label: "roky zkušeností" },
-    ],
   },
   compare: {
     title: "V čem je to s námi jiné",
@@ -210,18 +204,6 @@ const cs = {
       name: "VINFO Esports",
       role: "esportový tým",
     },
-    others: [
-      {
-        text: "Web byl hotový za pouhý jeden den, přesně jak slíbili. Profesionální přístup a moderní design. Jedině doporučit!",
-        name: "Martin K.",
-        role: "majitel restaurace",
-      },
-      {
-        text: "Nejrychlejší a nejprofesionálnější webovka, kterou jsem kdy objednala. Zákazníci nás díky ní konečně najdou online.",
-        name: "Jana P.",
-        role: "kavárnice",
-      },
-    ],
   },
   about: {
     title: "Kdo za tím stojí",
@@ -413,12 +395,6 @@ const en: Content = {
       { name: "Lumière Cafe", text: "Elegant presentation of a premium café", tags: "One page, drinks menu, map" },
       { name: "Aura Fine Dining", text: "Luxury restaurant website", tags: "One page, booking system" },
     ],
-    stats: [
-      { value: "50+", label: "completed projects" },
-      { value: "7 days", label: "average delivery time" },
-      { value: "100%", label: "client satisfaction" },
-      { value: "3+", label: "years of experience" },
-    ],
   },
   compare: {
     title: "What's different with us",
@@ -521,18 +497,6 @@ const en: Content = {
       name: "VINFO Esports",
       role: "esports team",
     },
-    others: [
-      {
-        text: "The website was finished in just one day, exactly as promised. Professional approach and modern design. Highly recommended!",
-        name: "Martin K.",
-        role: "restaurant owner",
-      },
-      {
-        text: "The fastest and most professional website I've ever ordered. Thanks to it, customers can finally find us online.",
-        name: "Jana P.",
-        role: "café owner",
-      },
-    ],
   },
   about: {
     title: "Who's behind it",
