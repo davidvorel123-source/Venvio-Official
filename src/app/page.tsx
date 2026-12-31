@@ -189,7 +189,8 @@ export default function Home() {
             </div>
 
     {/*  */}
-    <AIOnboarding />`n      <section id="sluzby" className="section">
+    <AIOnboarding />
+    <section id="sluzby" className="section">
         <div className="container">
             <div className="section-header text-center fade-in-up" data-aos="fade-up">
                 <h2 data-i18n="rozcestnik.title">Vyberte si řešení</h2>
