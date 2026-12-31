@@ -1,33 +1,52 @@
-import type { Metadata } from "next";
-
+import type { Metadata, Viewport } from "next";
+import { Archivo } from "next/font/google";
+import Chat from "@/components/Chat";
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
 import "./globals.css";
 
+const archivo = Archivo({
+  subsets: ["latin", "latin-ext"],
+  axes: ["wdth"],
+  variable: "--font-archivo",
+});
 
-import Background3D from "@/components/Background3D";
+const description =
+  "Profesionální webové stránky pro živnostníky a menší firmy. Pevná cena od 9 900 Kč, spuštění už do 7 dnů od dodání podkladů.";
 
-
-
-
-
-export const viewport = { width: "device-width", initialScale: 1, maximumScale: 1 }; export const metadata: Metadata = {
-  title: "Venvio | Moderní Weby",
-  description: "Express webová řešení. Profesionální weby s pevnou cenou, dodané bleskově.",
+export const metadata: Metadata = {
+  metadataBase: new URL("https://venvio.dev"),
+  title: { default: "Tvorba webových stránek do 7 dnů | Venvio", template: "%s | Venvio" },
+  description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: "Venvio",
+    locale: "cs_CZ",
+    title: "Tvorba webových stránek do 7 dnů | Venvio",
+    description,
+  },
+  twitter: { card: "summary_large_image" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: [{ color: "#080d16" }],
+};
+
+// Runs before the first paint, so a saved light theme never flashes dark.
+const themeScript = `try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch{}`;
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="cs" >
-      <head><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=Outfit:wght@300;400;600;800;900&amp;display=swap" rel="stylesheet" /><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /><link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" /><link rel="stylesheet" href="/style.css?v=2" /></head><body style={{ backgroundColor: "var(--color-bg-dark)", color: "var(--color-text)" }}>
-      <Background3D />
-      
-      {children}
-      <script src="https://unpkg.com/aos@next/dist/aos.js" defer></script>
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js" defer></script>
-      <script src="/script.js?v=2.0.2" defer></script>
+    <html lang="cs" data-theme="dark" className={archivo.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body>
+        <Header />
+        {children}
+        <Footer />
+        <Chat />
       </body>
     </html>
   );
