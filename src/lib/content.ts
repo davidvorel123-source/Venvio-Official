@@ -22,7 +22,7 @@ const cs = {
   },
   hero: {
     title: "Profesionální web pro Vaši firmu.",
-    accent: "Dodání do 7 dnů.",
+    accent: "Od návrhu po spuštění za 7\u00a0dní.",
     lead: "Navrhneme ho, postavíme a spustíme za Vás. Cenu znáte předem a po spuštění zůstáváme na telefonu.",
     primary: "Chci nový web",
     secondary: "Prohlédnout reference",
@@ -315,7 +315,7 @@ const en: Content = {
   },
   hero: {
     title: "A professional website for your business.",
-    accent: "Delivered within 7 days.",
+    accent: "From design to launch in 7\u00a0days.",
     lead: "We design it, build it and launch it for you. You know the price up front, and we stay on call after launch.",
     primary: "I want a new website",
     secondary: "See our work",
