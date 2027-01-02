@@ -21,9 +21,9 @@ const cs = {
     lang: "Jazyk",
   },
   hero: {
-    title: "Profesionální web pro vaši firmu.",
-    accent: "Hotový už do 7 dnů.",
-    lead: "Navrhneme ho, postavíme a spustíme za vás. Cenu znáte předem a po spuštění zůstáváme na telefonu.",
+    title: "Profesionální web pro Vaši firmu.",
+    accent: "Od návrhu po spuštění za 7\u00a0dní.",
+    lead: "Navrhneme ho, postavíme a spustíme za Vás. Cenu znáte předem a po spuštění zůstáváme na telefonu.",
     primary: "Chci nový web",
     secondary: "Prohlédnout reference",
     facts: ["pevná cena bez víceprací", "design, vývoj i spuštění", "úpravy i po spuštění"],
@@ -37,10 +37,10 @@ const cs = {
       { name: "Podklady", text: "Pošlete logo, texty a fotky. Co chybí, doladíme spolu." },
       { name: "Struktura", text: "Rozvrhneme stránku podle toho, co má návštěvník udělat." },
       { name: "Texty", text: "Obsah dostane jasné pořadí a čitelnou typografii." },
-      { name: "Barvy", text: "Web převezme barvy a charakter vaší značky." },
+      { name: "Barvy", text: "Web převezme barvy a charakter Vaší značky." },
       { name: "Fotky", text: "Doplníme fotografie a připravíme je pro rychlé načítání." },
       { name: "Mobil", text: "Vyladíme zobrazení na telefonu a tabletu." },
-      { name: "Spuštění", text: "Po vašem schválení web běží na vaší doméně." },
+      { name: "Spuštění", text: "Po Vašem schválení web běží na Vaší doméně." },
     ],
     files: ["logo", "texty", "fotky"],
     live: "Online",
@@ -55,8 +55,8 @@ const cs = {
     },
   },
   services: {
-    title: "S čím vám pomůžeme",
-    lead: "Vyberte, co potřebujete. Předvyplníme vám poptávku.",
+    title: "S čím Vám pomůžeme",
+    lead: "Vyberte, co potřebujete. Předvyplníme Vám poptávku.",
     from: "od",
     custom: "podle rozsahu",
     items: [
@@ -75,7 +75,7 @@ const cs = {
       {
         id: "ai" as ServiceId,
         name: "AI asistenti a automatizace",
-        text: "Chatboti napojení na vaše data a propojení systémů přes Make nebo Zapier, aby ubylo ruční práce.",
+        text: "Chatboti napojení na Vaše data a propojení systémů přes Make nebo Zapier, aby ubylo ruční práce.",
         price: 4900,
       },
       {
@@ -119,9 +119,9 @@ const cs = {
     title: "Jak spolupráce probíhá",
     steps: [
       { title: "Vyberete řešení", text: "Balíček z ceníku, odhad z kalkulačky, nebo nám jen napíšete, co potřebujete." },
-      { title: "Pošlete podklady", text: "Texty, fotky a logo. S čímkoli, co nemáte, vám rádi pomůžeme." },
-      { title: "Připravíme web", text: "Navrhneme design, web postavíme a ukážeme vám ho k připomínkám." },
-      { title: "Schválíte a spustíme", text: "Web nasadíme na vaši doménu a předáme vám přístupy." },
+      { title: "Pošlete podklady", text: "Texty, fotky a logo. S čímkoli, co nemáte, Vám rádi pomůžeme." },
+      { title: "Připravíme web", text: "Navrhneme design, web postavíme a ukážeme Vám ho k připomínkám." },
+      { title: "Schválíte a spustíme", text: "Web nasadíme na Vaši doménu a předáme Vám přístupy." },
     ],
     help: "Nevíte, který balíček potřebujete?",
     helpAction: "Nezávazně se poradit",
@@ -210,7 +210,7 @@ const cs = {
     text: "Venvio vzniklo jako specializovaná služba týmu Vidia Design. Soustředíme se na rychlou tvorbu webů a digitálních řešení.",
     people: [
       { name: "David", role: "Vývoj", text: "Specialista na vývoj moderních webů, aplikací a automatizace." },
-      { name: "Kreativní tým", role: "UX, UI a design", text: "Navrhuje čistá rozhraní a vizuální identity, které vaši značku prodají." },
+      { name: "Kreativní tým", role: "UX, UI a design", text: "Navrhuje čistá rozhraní a vizuální identity, které Vaši značku prodají." },
     ],
   },
   faq: {
@@ -226,11 +226,11 @@ const cs = {
       },
       {
         q: "Jaké podklady budete potřebovat?",
-        a: "Texty, které chcete na webu mít, fotky (produkty, interiér, tým), logo, pokud ho máte, a vaše barevné preference. S čímkoli dalším rádi pomůžeme.",
+        a: "Texty, které chcete na webu mít, fotky (produkty, interiér, tým), logo, pokud ho máte, a Vaše barevné preference. S čímkoli dalším rádi pomůžeme.",
       },
       {
         q: "Budu moct web sám upravovat?",
-        a: "Ano, předáme vám kompletní přístupy. Na rozsáhlejší úpravy doporučujeme měsíční správu nebo hodinovou sazbu.",
+        a: "Ano, předáme Vám kompletní přístupy. Na rozsáhlejší úpravy doporučujeme měsíční správu nebo hodinovou sazbu.",
       },
     ],
   },
@@ -264,7 +264,7 @@ const cs = {
     privacy: ["Odesláním berete na vědomí ", "zásady ochrany osobních údajů", "."],
     error: "Poptávku se nepodařilo odeslat. Zkuste to znovu, nebo nám napište na",
     doneTitle: "Děkujeme, poptávka dorazila.",
-    doneText: "Projdeme ji a ozveme se vám na uvedený e-mail nebo telefon.",
+    doneText: "Projdeme ji a ozveme se Vám na uvedený e-mail nebo telefon.",
     again: "Poslat další poptávku",
   },
   footer: {
@@ -279,7 +279,7 @@ const cs = {
     privacy: "Ochrana osobních údajů",
     tax: "Ceny jsou konečné. Nejsme plátci DPH.",
     rights: "Všechna práva vyhrazena.",
-    gift: "Máme pro vás dárek",
+    gift: "Máme pro Vás dárek",
     giftText: "Našli jste slevu 10 %. Do poptávky napište kód",
   },
   chat: {
@@ -287,7 +287,7 @@ const cs = {
     close: "Zavřít chat",
     title: "Podpora Venvio",
     subtitle: "Odpovídá AI asistent",
-    welcome: "Dobrý den, jak vám můžeme pomoci s vaším webem?",
+    welcome: "Dobrý den, jak Vám můžeme pomoci s Vaším webem?",
     placeholder: "Napište zprávu",
     send: "Odeslat zprávu",
     typing: "Píše odpověď",
@@ -315,7 +315,7 @@ const en: Content = {
   },
   hero: {
     title: "A professional website for your business.",
-    accent: "Ready within 7 days.",
+    accent: "From design to launch in 7\u00a0days.",
     lead: "We design it, build it and launch it for you. You know the price up front, and we stay on call after launch.",
     primary: "I want a new website",
     secondary: "See our work",
